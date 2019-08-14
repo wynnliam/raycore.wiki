@@ -36,6 +36,9 @@ There are several implications for this. For one, you have `num_wall_tex` and `n
 
 So going back to the example, layout tells us the tile type at each row and column. In addition, the number itself tells us if it's a floor/ceiling pair or a wall. In our example, given row 4 and column 5, found the corresponding tile was 23. Thus, this is a floor/ceiling pair.
 
+## Map Dimensions
+## Invisible Walls
+
 ## Fog
 ## Number of things and number of entities
 ## sky_surf
