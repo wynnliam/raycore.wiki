@@ -37,11 +37,28 @@ There are several implications for this. For one, you have `num_wall_tex` and `n
 So going back to the example, layout tells us the tile type at each row and column. In addition, the number itself tells us if it's a floor/ceiling pair or a wall. In our example, given row 4 and column 5, found the corresponding tile was 23. Thus, this is a floor/ceiling pair.
 
 ## Map Dimensions
+Since our levels are grids of tiles, then we need two values to describe the size of a level. We do so with the variables `map_w` and `map_h`. `map_w` tells us the number of columns in a map, and `map_h` tells us the number of rows. Another useful way to think about `map_w` and `map_h` is as follows: `map_h` tells us how many rows of tiles there are, and `map_w` tells us how many tiles there are in a single row.
+
 ## Invisible Walls
+There may be times you find it useful to have parts of levels that are floor/ceiling tiles but the player nonetheless cannot access. For such cases, we have an array for invisible walls called `invisible_walls`. This array is the same size as `layout` and access in the same way: give it a row and column, use the above formula to compute an index, then access `invisible_walls` with that index. 
+
+If `layout` at some index is a wall, then the corresponding value in `invisible_walls` will be meaningless, because there is a wall there, but it isn't invisible.
 
 ## Fog
+Maps can have fog in them. Fog is governed by four variables:
+
+1. `use_fog`: If 0, we do not want fog. If not 0, we do want fog
+2. `fog_r`: A value from 0 to 255 describing the red channel for the fog's color.
+3. `fog_g`: A value from 0 to 255 describing the green channel for the fog's color.
+4. `fog_b`: A value from 0 to 255 describing the blue channel for the fog's color.
+
+At the moment, there is no way to manage the "distance" of the fog.
+
 ## Number of things and number of entities
+There are two variables for keeping track of the number of things and entities in a level: `num_things` and `num_entities`. However, do note that these values are not used for much because theoretically, a thing/entity can be in their respective arrays anywhere. That is, you could have some entity at address A, and then the next entity could be either next to it (at A + 1 or A - 1) or some other address. So neither of these values are used for performing lookup of any kind.
+
 ## sky_surf
+For levels with outdoor components, `sky_surf` is used to store the sky texture. If this is NULL, then the sky is just solid-colored [cornflower blue](https://en.wikipedia.org/wiki/Cornflower_blue)
 
 # Substructs
 ## walldef
