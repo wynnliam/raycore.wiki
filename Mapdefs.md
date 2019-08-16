@@ -82,8 +82,39 @@ The implication here is that rendering is reflective about the middle row of the
 Just like the walldef, floorcieldefs represent textures with both a string and SDL_Surface. However, there's also a property `invisible_wall`. This is an unused variable in an early iteration of doing invisible walls. I realized later on in developing the invisible wall concept that it made more sense to decouple `invisible_wall` and `floorcieldef` so that I can have say two tiles that have the same floorcieldef texture but one is an invisible wall and the other is not.
 
 ## thingdef
+Thus far, we've discussed walls and floor/ceiling pairs. There is a third and final class of objects which are rendered: things. The name "thing" came from the original DOOM, which was a name given to objects that were not geometry. In the same vein, we call objects "things" if they are not a tile, but rendered using a sprite sheet of some kind. thingdefs have several of their own properties, which we shall discuss in great detail here.
+
+### thingdef position and distance
+The first two properties worth discussing are position and distance. As you will hopefully see, these two are more related to each other than one would think.
+
+position is as you would think it is: it is a 2D point in global space that specifies where the thing is on the level. The first number is the x position and the second number is the y position.
+
+distance is a value used by the rendering system to determine the distance from the player. One of the first steps of rendering is to computer the distance of each thing to the given player position. It then sorts sprites by distance such that things farther away from the player are rendered first. This way, we create the sense that closer objects appear closer since they will obscure farther things as is the case in real life vision.
+
+### rotation
+In addition to position, things have a global rotation, specified as an integer degree value between 0 and 359 (bounds inclusive). Rotation specifies the direction a thing is facing. This value is particularly used by the animclass of the thing, which we shall discuss promptly.
+
+### thingdef surf
+Before discussing animations in great detail, we need to discuss _what_ gets rendered when dealing with things. The thingdef texture is the surf member, which is an SDL surface. Often times it is referred to as a sprite sheet, which is a colloquialism for an image that holds all the animation frames of an object in a game.
+
+The implication here is that the thingdef surf can be animated. Indeed, the surf can be a single graphic or a collection of them. This way, if you wanted say an NPC that would do a walking animation, you can have that. However, you can't just pack a bunch of frames into a single texture and expect it to magically work. The animation rules have to be coded in. The next few sections will discuss how this is done.
+
+### animclass
+In any game, different objects will have different sets of animations. For a given thing in raycore, the way we animate it is dependent on its "animation class" (called animclass). The animclass is an id that specifies the animation algorithm we use. In raycore, we have three default animation algorithms:
+
+* `animclass == 0`: There is no animation, so we render a single image.
+* `animclass == 1`: For each of the cardinal and intercardinal (N, NE, E, SE, S, SW, W, NW) directions, there is a single frame. 
+* `animclass == 2`: For each of the cardinal and intercardinal directions, there is both an animation and still frame.
+
+In the next sections, I will discuss the animdef stucture itself (which stores animation data), and then I will discuss how to add a new animation to the system
+
 ### animdef
+
+TODO: Move thing and animation stuff in their own articles
+
 ## entity
+
+TODO: Move entity into its own article.
 
 # Signals
 ## signal_level_transition and signal_next_spawn
