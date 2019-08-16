@@ -61,8 +61,26 @@ There are two variables for keeping track of the number of things and entities i
 For levels with outdoor components, `sky_surf` is used to store the sky texture. If this is NULL, then the sky is just solid-colored [cornflower blue](https://en.wikipedia.org/wiki/Cornflower_blue)
 
 # Substructs
+What we have discussed so far are level properties that can be expressed without a special struct or something.
+Fog, for example, needs only four integers to express it in a level. However, objects like walls, floor/ceiling pairs, and so on, need their own structs to fully and cleanly express them. We will discuss these structs in the following
+sections in great detail.
+
 ## walldef
+walldefs are the core of levels in raycore. While you can depict respectable levels without floors, ceilings, and sky textures, you cannot get far without walldefs. As the name implies, walldefs define wall textures for levels. If you look at their definition in `map.h`, you will see they've two properties: `path` and `surf`. `path` is a string that gives the location of a wall texture bitmap. `surf` is an SDL specific structure that is used for rendering.
+
 ## floorcieldef
+If walldefs are the bread of rendering, floorcieldefs are the butter. One thing I've mentioned is a "floor/ceiling" pair. What gives?
+
+To understand this strange notion, we need to understand how rendering is done a little bit. When
+a ray hits a wall while doing raycasting, we draw a line at the corresponding column of screen pixels for that ray.
+Furthermore, we draw this column of pixels such that it's midpoint is right on the middle row of the screen.
+
+The implication here is that rendering is reflective about the middle row of the screen. As such, for every pixel of say ceiling we need to render, there is a corresponding floor pixel as well. We can utilize this fact to do simultaneous floor and ceiling rendering. Hence, when dealing with tiles that are floor and/or ceiling, we deal in pairs. Hence the name floorcieldef, and the "floor/ceiling pairs" that I refer too.
+
+(Also, you may notice that I use "ciel" instead of "ceil" when talking about "floorcieldef". This was typo I made that chose not to fix.)
+
+Just like the walldef, floorcieldefs represent textures with both a string and SDL_Surface. However, there's also a property `invisible_wall`. This is an unused variable in an early iteration of doing invisible walls. I realized later on in developing the invisible wall concept that it made more sense to decouple `invisible_wall` and `floorcieldef` so that I can have say two tiles that have the same floorcieldef texture but one is an invisible wall and the other is not.
+
 ## thingdef
 ### animdef
 ## entity
