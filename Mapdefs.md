@@ -108,9 +108,22 @@ In any game, different objects will have different sets of animations. For a giv
 
 In the next sections, I will discuss the animdef stucture itself (which stores animation data), and then I will discuss how to add a new animation to the system
 
-### animdef
+## animdef
+An `animdef` defines a single sequence of frames for an animation. Animations progress from left to right and typically they are are a single row of frames on the texture. This ought to imply that every animation starts at the leftmost side of a texture and progress towards the rightmost side. However, animations can start anywhere (although they will always go right).
 
-TODO: Move thing and animation stuff in their own articles
+### num_frames, frame_time, and curr_frame
+The number of frames is explicitly defined by `num_frames`. It's not enough to keep track of the number of frames, we also want to know the time we stay on a particular frame. This is governed by the `frame_time` value. It tells us how long a single frame is displayed in milliseconds. Finally, we need to know what frame we currently are on. This is controlled by `curr_frame`.
+
+### bRepeats and bRunning
+`bRepeats` tells us if an animation is be played once, or if it is to be played as a loop. In addition, `bRunning` will tell us if an animation is currently running or if it is stopped.
+
+### start_ticks
+`start_ticks` is used to update the animation. Essentially, the value stores the tick when the animation starts. This way, we can compare the tick count later to this and when their difference is greater than the `frame_time` we change the frame as needed. I would look at `animation.c` to see where and how this value is used.
+
+### start_x and start_y
+`start_x` and `start_y` are a way to control where an animation starts on the sprite sheet. Recall that all frames are 64 pixels squared. So `start_x` and `start_y` will not be a specific pixel, but a values we multiply by 64 to get the desired pixel on the screen. For example, if `start_x` is 2 and `start_y` is 3, then the pixel row and column we start an animation at is 192 and 128 respectively.
+
+It's important to note how these values are used in conjunction with `curr_frame`. Essentially, `start_y` specifies the row of the texture an animation begins, `start_x` is the column. Recall that animations are defined as a row of frames. So `curr_frame` is like an offset applied to `start_x` to resolve the 64 squared pixel frame we want to render.
 
 ## entity
 
