@@ -84,6 +84,8 @@ Just like the walldef, floorcieldefs represent textures with both a string and S
 ## thingdef
 Thus far, we've discussed walls and floor/ceiling pairs. There is a third and final class of objects which are rendered: things. These are essentially any object that needs to be rendered that isn't a tile. As such, we typically say that things have a sprite sheet which we render.
 
+For more information [see this article](https://github.com/wynnliam/raycore/wiki/Thingdefs-and-Animations).
+
 ## entity
 
 TODO: Move entity into its own article.
