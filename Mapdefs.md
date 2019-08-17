@@ -125,6 +125,59 @@ The number of frames is explicitly defined by `num_frames`. It's not enough to k
 
 It's important to note how these values are used in conjunction with `curr_frame`. Essentially, `start_y` specifies the row of the texture an animation begins, `start_x` is the column. Recall that animations are defined as a row of frames. So `curr_frame` is like an offset applied to `start_x` to resolve the 64 squared pixel frame we want to render.
 
+## How to add an animation class
+A large part of adding a new animation is drawing the frames. Although you'd think this goes without saying, I feel it's worth mentioning here, as well as some rules:
+
+* All animation frames must be 64 pixels by 64 pixels.
+* I would recommend making your texture dimensions integer multiples of 64 so that you will not run the risk of partial frames or weird rendering issues
+* The start of an animation can be anywhere (that is a multiple of 64). When I mean "start" I mean the top-left pixel of the first frame.
+* Continuing from above, all animations progress from left to right, so the frames of your animation should be from left to right as well.
+
+And that's about it. Next, we need to choose a number to identify the animation class. I will assume a number greater than 2, because 0, 1, and 2 are already used by the system. For this tutorial, let's go with 3.
+
+Now, go to `thing.c`. The cool thing about animation classes is that their entire definition is dealt with in this file, so we needn't jump around the entire project. Near the top of the file, you will see something like this:
+
+```
+static void initialize_anim_class_0(struct thingdef* empty_thingdef);
+static void initialize_anim_class_1(struct thingdef* empty_thingdef);
+static void initialize_anim_class_2(struct thingdef* empty_thingdef);
+
+static void update_anim_class_0(struct thingdef* thing, const int player_rot);
+static void update_anim_class_1(struct thingdef* thing, const int player_rot);
+static void update_anim_class_2(struct thingdef* thing, const int player_rot);
+```
+
+the `initialize_anim_class_` function actually fills out all the animdef data for a thing whose anim class is the one we are creating. the `update_anim_class_` function will govern when we change frames and what not. Take a look at those functions to get an idea of how you might want to implement your animation.
+
+Once you've created these functions, navigate to `create_thingdef`. You should see an if-statement that looks like this:
+
+```
+if(anim_class == 0)
+    initialize_anim_class_0(empty_thingdef);
+else if(anim_class == 1)
+    initialize_anim_class_1(empty_thingdef);
+else if(anim_class == 2)
+    initialize_anim_class_2(empty_thingdef);
+else {
+    printf("WARNING: thing has bad anim_class. Make sure it is set to 0, 1, or 2\n");
+    initialize_anim_class_0(empty_thingdef);
+}
+```
+
+Add an `else if` clause for your animation class that calls your implementation of `initialize_anim_class_`. Now your animation should be initialized. Our last step is to call our implementation of `update_anim_class_`. Navigate to
+`update_thing_anims`. You should see an if-else block that looks like the following:
+
+```
+if(map->things[i].anim_class == 0)
+    update_anim_class_0(&map->things[i], player_rot);
+else if(map->things[i].anim_class == 1)
+    update_anim_class_1(&map->things[i], player_rot);
+else if(map->things[i].anim_class == 2)
+    update_anim_class_2(&map->things[i], player_rot);
+```
+
+Add an else-if statement that checks your anim class id and calls you implementation of `update_anim_class_`. At this point your animation is now being used by the system!
+
 ## entity
 
 TODO: Move entity into its own article.
