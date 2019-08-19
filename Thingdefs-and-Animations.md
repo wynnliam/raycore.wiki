@@ -20,9 +20,9 @@ The implication here is that the thingdef surf can be animated. Indeed, the surf
 ### animclass
 In any game, different objects will have different sets of animations. For a given thing in raycore, the way we animate it is dependent on its "animation class" (called animclass). The animclass is an id that specifies the animation algorithm we use. In raycore, we have three default animation algorithms:
 
-* `animclass == 0`: There is no animation, so we render a single image.
-* `animclass == 1`: For each of the cardinal and intercardinal (N, NE, E, SE, S, SW, W, NW) directions, there is a single frame. 
-* `animclass == 2`: For each of the cardinal and intercardinal directions, there is both an animation and still frame.
+* `animclass == 0`: There is no animation, so we render a single image. ![Example](https://github.com/wynnliam/raycore/blob/master/bin/assests/sprites/statue.bmp)
+* `animclass == 1`: For each of the cardinal and intercardinal (N, NE, E, SE, S, SW, W, NW) directions, there is a single frame. ![Example](https://github.com/wynnliam/raycore/blob/master/bin/assests/sprites/officer.bmp)
+* `animclass == 2`: For each of the cardinal and intercardinal directions, there is both an animation and still frame. ![Example](https://github.com/wynnliam/raycore/blob/master/bin/assests/sprites/guard.bmp)
 
 In the next sections, I will discuss the animdef stucture itself (which stores animation data), and then I will discuss how to add a new animation to the system
 
